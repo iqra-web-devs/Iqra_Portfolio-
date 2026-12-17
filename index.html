@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iqra Zafar Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Iqra Zafar, BS IT graduate looking for a job in SQL and databases, AI development, front-end and Oracle APEX. Based in Vehari, Pakistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: rounded gradient hero with a profile card, stats strip, then stacked sections with kicker + big heading, footer in three columns like the sample sites */
+:root {
+  --bg: #f3f7f4;
+  --surface: #ffffff;
+  --fg: #12201a;
+  --muted: #4f625a;
+  --line: #d3dfd8;
+  --accent: #17785c;
+  --accent-ink: #ffffff;
+  --accent-soft: #dbf0e7;
+  --warm: #e8833a;
+  --warm-soft: #fde6d4;
+  --mark: #ffd2ad;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #09120f; --surface: #111d18; --fg: #e9f2ee; --muted: #98afa5;
+    --line: #22342d; --accent: #4fd1a5; --accent-ink: #05211a; --accent-soft: #11322a;
+    --warm: #f2a164; --warm-soft: #3a2616; --mark: #6b3f1d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #09120f; --surface: #111d18; --fg: #e9f2ee; --muted: #98afa5;
+  --line: #22342d; --accent: #4fd1a5; --accent-ink: #05211a; --accent-soft: #11322a;
+  --warm: #f2a164; --warm-soft: #3a2616; --mark: #6b3f1d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  padding-block: 0 2rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.01em; }
+.brand span { color: var(--warm); }
+.nav { display: flex; gap: 0.2rem; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; font-size: 0.92rem; font-weight: 500; color: var(--muted); padding: 0.4rem 0.75rem; border-radius: 999px; white-space: nowrap; transition: background 0.2s, color 0.2s; }
+.nav a:hover { color: var(--fg); background: var(--accent-soft); }
+.theme { flex: none; font: inherit; font-size: 0.85rem; font-weight: 600; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; }
+.theme:hover { border-color: var(--accent); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; font: inherit; font-weight: 600; font-size: 0.95rem; text-decoration: none; padding: 0.8rem 1.35rem; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; transition: transform 0.2s, border-color 0.2s, filter 0.2s; }
+.btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.warm { background: var(--warm); color: #1d0f03; border-color: var(--warm); }
+.btn.warm:hover { filter: brightness(1.06); }
+.btn.small { padding: 0.35rem 0.85rem; font-size: 0.82rem; border-radius: 8px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: 28px; background:
+  radial-gradient(60% 90% at 100% 0%, var(--accent-soft), transparent 65%),
+  radial-gradient(45% 70% at 0% 100%, var(--warm-soft), transparent 65%),
+  var(--surface); }
+.hero > div { min-width: 0; }
+.badge { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); }
+.badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.hero h1 { font-size: clamp(2.9rem, 9.5vw, 5.6rem); font-weight: 800; letter-spacing: -0.035em; margin-top: 1.1rem; }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 66%, var(--mark) 66% 90%, transparent 90%); padding-inline: 0.05em; }
+.role { font-family: var(--font-display); font-size: clamp(1.1rem, 3vw, 1.6rem); font-weight: 600; margin-top: 1rem; color: var(--accent); }
+.lead { color: var(--muted); max-width: 54ch; margin-top: 1rem; font-size: 1.05rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+.me { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; display: grid; gap: 1.1rem; justify-items: start; box-shadow: 0 18px 40px -24px rgba(10, 40, 30, 0.35); }
+.mono { width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; letter-spacing: -0.04em; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), var(--warm)); }
+.me h2 { font-size: 1.5rem; }
+.me .sub { color: var(--muted); font-size: 0.92rem; margin-top: 0.2rem; }
+.me ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; width: 100%; }
+.me li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; padding-top: 0.55rem; border-top: 1px solid var(--line); }
+.me li span:first-child { color: var(--muted); }
+.me li span:last-child { font-weight: 600; text-align: right; }
+
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 2rem; }
+.flow .label { width: 100%; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.step { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.9rem; font-weight: 600; font-size: 0.9rem; }
+.step small { display: block; font-weight: 400; font-size: 0.74rem; color: var(--muted); }
+.arrow { color: var(--warm); font-weight: 700; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem 1.4rem; }
+.stat b { display: block; font-family: var(--font-display); font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 0.4rem; color: var(--muted); font-size: 0.9rem; }
+
+/* sections */
+.sec { padding-block: 4rem 0.5rem; }
+.sec-head { margin-bottom: 2rem; max-width: 40rem; }
+.kicker { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm); }
+.sec-head h2 { font-size: clamp(1.9rem, 5.4vw, 3rem); font-weight: 800; letter-spacing: -0.025em; margin-top: 0.5rem; }
+.sec-head p { color: var(--muted); margin-top: 0.7rem; }
+
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
+.about-text { font-size: 1.12rem; max-width: 60ch; }
+.facts { display: grid; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 0.4rem 1.3rem; margin: 0; align-self: start; }
+.facts div { padding-block: 0.85rem; }
+.facts div + div { border-top: 1px solid var(--line); }
+.facts dt { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0.2rem 0 0; font-weight: 600; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; min-width: 0; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 36px -24px rgba(10, 40, 30, 0.45); }
+.ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 1rem; }
+.ico svg { width: 24px; height: 24px; }
+.card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.card p { color: var(--muted); font-size: 0.96rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.chips li { font-size: 0.85rem; font-weight: 500; background: var(--accent-soft); padding: 0.25rem 0.75rem; border-radius: 999px; }
+.skill h3 { margin-bottom: 0.9rem; }
+
+.timeline { position: relative; padding-left: 1.75rem; border-left: 2px solid var(--line); display: grid; gap: 1.25rem; margin-left: 8px; }
+.job { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; min-width: 0; }
+.job::before { content: ""; position: absolute; left: calc(-1.75rem - 8px); top: 1.7rem; width: 14px; height: 14px; border-radius: 50%; background: var(--warm); border: 3px solid var(--bg); box-sizing: content-box; margin-left: -3px; }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; }
+.job h3 { font-size: 1.3rem; }
+.when { font-size: 0.86rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.org { color: var(--muted); margin-top: 0.25rem; }
+.list { margin: 1rem 0 0; padding-left: 1.15rem; display: grid; gap: 0.45rem; }
+.list li::marker { color: var(--warm); }
+
+.project { display: flex; flex-direction: column; gap: 0.8rem; }
+.project .kind { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); }
+.project h3 { margin: 0; }
+.project .chips { margin-top: auto; padding-top: 0.4rem; }
+.project.wide { grid-column: 1 / -1; }
+.modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.5rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.modules li { padding-left: 1.1rem; position: relative; font-size: 0.95rem; }
+.modules li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.55rem; height: 2px; background: var(--warm); }
+
+.edu { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; }
+.edu .yr { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; background: var(--accent-soft); color: var(--accent); padding: 1rem 1.2rem; border-radius: 16px; text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.edu h3 { font-size: 1.5rem; }
+.edu p { color: var(--muted); margin-top: 0.3rem; }
+
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.75rem; min-width: 0; }
+.panel h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.panel > p { color: var(--muted); margin-bottom: 1rem; }
+.contact-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 0.5rem 0.75rem; align-items: center; padding-block: 0.85rem; border-top: 1px solid var(--line); }
+.contact-row .k { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact-row .v { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.copy.done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.form { display: grid; gap: 0.9rem; }
+.form label { font-size: 0.82rem; font-weight: 600; display: grid; gap: 0.35rem; }
+.form input, .form textarea { font: inherit; font-weight: 400; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; width: 100%; }
+.form textarea { min-height: 7rem; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
+/* footer */
+.foot { margin-top: 4.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; }
+.foot-grid > div { min-width: 0; }
+.foot h4 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 0.9rem; }
+.foot p { color: var(--muted); font-size: 0.93rem; margin-top: 0.7rem; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.93rem; }
+.foot ul a { color: var(--muted); text-decoration: none; }
+.foot ul a:hover { color: var(--accent); }
+.foot .chips li { background: var(--bg); border: 1px solid var(--line); }
+.foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+.foot-bar a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+.card.strong { grid-column: 1 / -1; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%); border-color: var(--accent); }
+.card.strong h3 { font-size: 1.5rem; }
+.card.strong p { max-width: 62ch; margin-bottom: 1rem; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--warm); color: #1d0f03; padding: 0.2rem 0.7rem; border-radius: 999px; margin-bottom: 0.8rem; }
+
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; }
+.cert { display: flex; flex-direction: column; gap: 0.8rem; }
+.cert .kind { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); }
+.cert h3 { margin: 0; font-size: 1.2rem; }
+.cert .meta { color: var(--muted); font-size: 0.93rem; }
+.cert-img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.cert .chips { margin-top: auto; padding-top: 0.4rem; }
+.quote { margin: 0; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--warm); font-size: 0.96rem; }
+.quote cite { display: block; margin-top: 0.6rem; font-style: normal; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+.form .lab { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+.form .lab svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+.req { color: #e5484d; font-weight: 700; }
+.form input, .form textarea { border-radius: 14px; padding: 0.85rem 1rem; }
+.form [aria-invalid="true"] { border-color: #e5484d; }
+.note { color: #e5484d; font-size: 0.9rem; font-weight: 600; }
+.fine { color: var(--muted); font-size: 0.82rem; text-align: center; }
+.btn.big { width: 100%; padding: 1rem 1.35rem; font-size: 1.05rem; }
+
+.game { max-width: 30rem; }
+.game-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-size: 0.85rem; font-weight: 600; background: transparent; color: var(--fg); border: 0; padding: 0.45rem 1rem; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.score { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.score b { color: var(--fg); }
+.status { font-weight: 600; text-align: center; margin-block: 1.1rem; }
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 20rem; margin: 0 auto 1.25rem; }
+.cell { aspect-ratio: 1; max-width: 100%; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 10vw, 3.2rem); line-height: 1; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.cell:hover:not(:disabled) { border-color: var(--accent); }
+.cell:disabled { cursor: default; }
+.cell.x { color: var(--accent); }
+.cell.o { color: var(--warm); }
+.cell.win { background: var(--accent-soft); border-color: var(--accent); }
+#g-reset { display: flex; margin-inline: auto; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .about-grid, .contact { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .top { flex-wrap: wrap; }
+  .nav { order: 3; width: 100%; }
+  .sec { padding-top: 3rem; }
+  .edu { grid-template-columns: minmax(0, 1fr); }
+  .contact-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .contact-row .k { grid-column: 1 / -1; }
+  .timeline { padding-left: 1.25rem; }
+  .job::before { left: calc(-1.25rem - 8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .badge i { animation: none; }
+  .card, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+  <header class="top">
+    <a class="brand" href="#top">Iqra<span>.</span>Zafar</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#game">Play</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme">Dark mode</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge"><i></i> Available for a job</span>
+        <h1>Hello, I'm <em>Iqra Zafar</em></h1>
+        <p class="role">AI Developer · Front-end Developer · Oracle APEX</p>
+        <p class="lead">BS IT graduate looking for a job where I can build AI tools, web pages and database applications. I am strongest in SQL and databases, I have completed a front-end internship, and I turn machine learning models into working web apps.</p>
+        <div class="cta">
+          <a class="btn primary" href="Iqra_Zafar_CV.pdf" download="Iqra_Zafar_CV.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+            Download CV
+          </a>
+          <a class="btn warm" href="https://wa.me/923151922065" target="_blank" rel="noopener">Hire me on WhatsApp</a>
+          <a class="btn" href="#projects">See my projects</a>
+        </div>
+        <div class="flow" aria-label="How my AI projects are deployed">
+          <span class="label">How my AI projects ship</span>
+          <span class="step">Google Colab<small>build and test</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="step">Hugging Face<small>host the model</small></span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="step">Gradio<small>web interface</small></span>
+        </div>
+      </div>
+
+      <aside class="me" aria-label="Profile summary">
+        <div class="mono" aria-hidden="true">IZ</div>
+        <div>
+          <h2>Iqra Zafar</h2>
+          <p class="sub">BS Information Technology</p>
+        </div>
+        <ul>
+          <li><span>Looking for</span><span>Full-time job</span></li>
+          <li><span>Field</span><span>SQL · AI · Front-end</span></li>
+          <li><span>Location</span><span>Vehari, Pakistan</span></li>
+          <li><span>Languages</span><span>Urdu · Punjabi · English</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>4</b><span>AI solutions built and deployed</span></div>
+      <div class="stat"><b>1</b><span>Oracle APEX system for a hospital internship</span></div>
+      <div class="stat"><b>2</b><span>internships completed: front-end and Oracle APEX</span></div>
+      <div class="stat"><b>1</b><span>WordPress workshop certificate</span></div>
+    </div>
+
+    <section class="sec" id="about">
+      <div class="sec-head">
+        <p class="kicker">About me</p>
+        <h2>Organized, quick to learn and calm under pressure</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-text">I am a dynamic and skilled IT graduate with strong organizational abilities and a good work ethic. I multitask well, work independently and adapt quickly to new challenges. I learn proactively, stay professional, work well under pressure and communicate clearly at every level. As a results-driven team leader I bring judgment, planning and problem-solving to each task. I am especially strong in SQL and database design. Outside work I enjoy reading books and gaming.</p>
+        <dl class="facts">
+          <div><dt>Degree</dt><dd>BS Information Technology</dd></div>
+          <div><dt>Looking for</dt><dd>A full-time job</dd></div>
+          <div><dt>Based in</dt><dd>Vehari, Pakistan</dd></div>
+          <div><dt>Interests</dt><dd>Reading books, gaming</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="why">
+      <div class="sec-head">
+        <p class="kicker">Why hire me</p>
+        <h2>What you get with me</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Strong SQL and databases</h3>
+          <p>I design tables, keys and relationships, and write queries and validations that keep data correct.</p>
+        </article>
+        <article class="card">
+          <h3>Finished, working projects</h3>
+          <p>My AI projects go from idea to a web interface that people can actually use.</p>
+        </article>
+        <article class="card">
+          <h3>Real internship experience</h3>
+          <p>Two internships in 2025: front-end development, and Oracle APEX at a hospital.</p>
+        </article>
+        <article class="card">
+          <h3>Calm team leader</h3>
+          <p>I plan well, solve problems and communicate clearly, even under pressure.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="sec-head">
+        <p class="kicker">What I can do</p>
+        <h2>How I can help your team</h2>
+        <p>Six areas where I can start contributing from day one.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+          <h3>AI model deployment</h3>
+          <p>Face generation, virtual try-on, voice cloning and text-to-speech, deployed with Hugging Face and Gradio.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg></div>
+          <h3>Oracle APEX web apps</h3>
+          <p>Forms, reports, interactive reports, search and CRUD pages with clean navigation.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3>SQL and database design</h3>
+          <p>My strongest skill: tables, primary and foreign keys, joins, validations and processes in Oracle SQL and PL/SQL.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+          <h3>Research and reports</h3>
+          <p>Research, analysis, scientific reports and content writing in Word and PowerPoint.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3>Front-end development</h3>
+          <p>Three months of front-end developer internship experience, including troubleshooting complex issues with a team.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3>WordPress</h3>
+          <p>Trained in programming on the WordPress framework through a two-day university workshop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <div class="sec-head">
+        <p class="kicker">Skills</p>
+        <h2>Tools and strengths</h2>
+      </div>
+      <div class="cards">
+        <div class="card strong">
+          <span class="tag">Strongest skill</span>
+          <h3>SQL and databases</h3>
+          <p>Database work is where I am strongest. I design tables and relationships, write SQL queries and joins, and add validations and processes so the data stays correct.</p>
+          <ul class="chips"><li>Oracle SQL</li><li>PL/SQL</li><li>Table design</li><li>Primary and foreign keys</li><li>Joins</li><li>Queries</li><li>Validations</li></ul>
+        </div>
+        <div class="card skill">
+          <h3>Web development</h3>
+          <ul class="chips"><li>Oracle APEX</li><li>Front-end development</li><li>WordPress</li><li>VS Code</li><li>Interactive Reports</li><li>Dynamic Actions</li><li>CRUD operations</li></ul>
+        </div>
+        <div class="card skill">
+          <h3>AI and deployment</h3>
+          <ul class="chips"><li>Hugging Face</li><li>Gradio</li><li>Google Colab</li><li>Model deployment</li><li>Face generation</li><li>Virtual try-on</li><li>Voice cloning</li><li>Text-to-speech</li></ul>
+        </div>
+        <div class="card skill">
+          <h3>Office and research</h3>
+          <ul class="chips"><li>Microsoft Word</li><li>Microsoft PowerPoint</li><li>Research and analysis</li><li>Scientific reports</li><li>Content writing</li></ul>
+        </div>
+        <div class="card skill">
+          <h3>How I work</h3>
+          <ul class="chips"><li>Decision-making</li><li>Planning and organizing</li><li>Analytical skills</li><li>Critical thinking</li><li>Strategic planning</li><li>Team leadership</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <div class="sec-head">
+        <p class="kicker">Experience</p>
+        <h2>Where I have worked and built</h2>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="job-head">
+            <h3>Oracle APEX Intern</h3>
+            <span class="when">14 Jul 2025 – 9 Sep 2025</span>
+          </div>
+          <p class="org">Shaukat Khanum Memorial Cancer Hospital and Research Centre, Lahore</p>
+          <ul class="list">
+            <li>Built a Library Management System in Oracle APEX.</li>
+            <li>Designed database tables with primary and foreign key relationships in Oracle SQL.</li>
+            <li>Created forms, reports, interactive reports and search.</li>
+            <li>Added LOVs (lists of values) so users pick data instead of typing it.</li>
+            <li>Used SQL queries, joins, validations and processes for database operations.</li>
+            <li>Worked with dynamic actions, page items, buttons and CRUD operations.</li>
+            <li>Tested the application and fixed database and APEX errors.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Front-end Developer Intern</h3>
+            <span class="when">15 Feb 2025 – 15 May 2025</span>
+          </div>
+          <p class="org">NexusBerry Training &amp; Solutions, Lahore</p>
+          <ul class="list">
+            <li>Completed a three-month internship as a front-end developer.</li>
+            <li>Troubleshot complex issues and collaborated effectively with team members.</li>
+            <li>Completed practical evaluation exercises during the internship.</li>
+            <li>Described by the company as sincere, honest, hardworking and dedicated, with a professional attitude and very good knowledge of the job.</li>
+          </ul>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>AI Project Developer</h3>
+            <span class="when">Self-initiated projects</span>
+          </div>
+          <p class="org">Independent</p>
+          <ul class="list">
+            <li>Designed and developed AI solutions including face generation, virtual try-on, voice cloning and text-to-speech synthesis.</li>
+            <li>Deployed models with Hugging Face, Gradio and Google Colab, with user-friendly interfaces.</li>
+            <li>Applied machine learning frameworks to practical, real-world applications.</li>
+            <li>Carried complex projects alone from idea to working implementation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="projects">
+      <div class="sec-head">
+        <p class="kicker">Projects</p>
+        <h2>Things I have built</h2>
+      </div>
+      <div class="cards">
+        <article class="card project">
+          <p class="kind">AI · Images</p>
+          <h3>Face Generation and Virtual Try-On</h3>
+          <p>Models that generate faces and let a user try clothing on virtually, packaged behind a simple web interface.</p>
+          <ul class="chips"><li>Hugging Face</li><li>Gradio</li><li>Colab</li></ul>
+        </article>
+        <article class="card project">
+          <p class="kind">AI · Audio</p>
+          <h3>Voice Cloning and Text-to-Speech</h3>
+          <p>Voice cloning and speech synthesis tools that turn typed text into natural-sounding audio.</p>
+          <ul class="chips"><li>Hugging Face</li><li>Gradio</li><li>Colab</li></ul>
+        </article>
+        <article class="card project wide">
+          <p class="kind">Oracle APEX · Internship project</p>
+          <h3>Library Management System</h3>
+          <p>A web-based application for running a library, built on a relational Oracle database with forms, reports and search.</p>
+          <ul class="modules">
+            <li>Book management</li>
+            <li>Member management</li>
+            <li>Book issue</li>
+            <li>Book return</li>
+            <li>Search and interactive reports</li>
+            <li>LOV-based data selection</li>
+          </ul>
+          <ul class="chips"><li>Oracle APEX</li><li>Oracle SQL</li><li>Dynamic Actions</li></ul>
+        </article>
+        <article class="card project wide">
+          <p class="kind">Game · Built in VS Code</p>
+          <h3>Tic Tac Toe</h3>
+          <p>A Tic Tac Toe game I built in VS Code, with game logic for turns, wins and draws. A small playable version is on this page.</p>
+          <div><a class="btn small primary" href="#game">Play it here</a></div>
+          <ul class="chips"><li>VS Code</li><li>Game logic</li><li>Problem solving</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="game">
+      <div class="sec-head">
+        <p class="kicker">Play</p>
+        <h2>Tic Tac Toe</h2>
+        <p>A small version of the classic game, made for this page. Pick a mode and play.</p>
+      </div>
+      <div class="panel game">
+        <div class="game-top">
+          <div class="seg" role="group" aria-label="Game mode">
+            <button type="button" class="on" data-mode="cpu">vs Computer</button>
+            <button type="button" data-mode="two">2 Players</button>
+          </div>
+          <div class="score" aria-live="polite">X <b id="sx">0</b> · Draws <b id="sd">0</b> · O <b id="so">0</b></div>
+        </div>
+        <p class="status" id="g-status" aria-live="polite">Your turn: X</p>
+        <div class="board" id="board" role="group" aria-label="Tic Tac Toe board">
+          <button type="button" class="cell" aria-label="Row 1, column 1, empty"></button>
+          <button type="button" class="cell" aria-label="Row 1, column 2, empty"></button>
+          <button type="button" class="cell" aria-label="Row 1, column 3, empty"></button>
+          <button type="button" class="cell" aria-label="Row 2, column 1, empty"></button>
+          <button type="button" class="cell" aria-label="Row 2, column 2, empty"></button>
+          <button type="button" class="cell" aria-label="Row 2, column 3, empty"></button>
+          <button type="button" class="cell" aria-label="Row 3, column 1, empty"></button>
+          <button type="button" class="cell" aria-label="Row 3, column 2, empty"></button>
+          <button type="button" class="cell" aria-label="Row 3, column 3, empty"></button>
+        </div>
+        <button class="btn" id="g-reset" type="button">New game</button>
+      </div>
+    </section>
+
+    <section class="sec" id="education">
+      <div class="sec-head">
+        <p class="kicker">Education</p>
+        <h2>My degree</h2>
+      </div>
+      <div class="edu">
+        <div class="yr">2021<br>2025</div>
+        <div>
+          <h3>BS Information Technology</h3>
+          <p>University of Agriculture, Pakistan</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="certificates">
+      <div class="sec-head">
+        <p class="kicker">Certificates</p>
+        <h2>Training and recommendations</h2>
+      </div>
+      <div class="certs">
+        <article class="card cert">
+          <p class="kind">Workshop certificate · 6–7 December 2023</p>
+          <h3>Improving Programming Skills on WordPress Framework</h3>
+          <p class="meta">Two-day workshop. Certificate of Participation from the University of Agriculture Faisalabad, Sub-Campus Burewala (UAF).</p>
+          <ul class="chips"><li>WordPress</li><li>Programming</li></ul>
+        </article>
+        <article class="card cert">
+          <p class="kind">Internship completion letter · 15 May 2025</p>
+          <h3>NexusBerry Training &amp; Solutions, Lahore</h3>
+          <p class="meta">Completed an internship as a front-end developer from 15 February 2025 to 15 May 2025.</p>
+          <blockquote class="quote">
+            A sincere, honest, hardworking and dedicated employee with a professional attitude and very good knowledge of the job. We were impressed by Iqra's ability to troubleshoot complex issues and collaborate effectively with team members.
+            <cite>Rana M. Ajmal, CEO, NexusBerry Training &amp; Solutions</cite>
+          </blockquote>
+          <ul class="chips"><li>Front-end development</li><li>Troubleshooting</li><li>Teamwork</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="contact">
+      <div class="sec-head">
+        <p class="kicker">Contact</p>
+        <h2>I am looking for a job. Let's talk.</h2>
+        <p>If your team needs an AI developer or an Oracle APEX developer, send me a message. I reply on WhatsApp fastest.</p>
+      </div>
+      <div class="contact">
+        <div class="panel">
+          <h3>Contact details</h3>
+          <p>Tap Copy to save a detail, or open WhatsApp directly.</p>
+          <div class="contact-row">
+            <span class="k">Email</span>
+            <span class="v" id="c-email">iqrazafar764@gmail.com</span>
+            <button class="btn small copy" type="button" data-target="c-email">Copy</button>
+          </div>
+          <div class="contact-row">
+            <span class="k">Phone / SIM</span>
+            <span class="v" id="c-phone">0315 1922065</span>
+            <button class="btn small copy" type="button" data-target="c-phone">Copy</button>
+          </div>
+          <div class="contact-row">
+            <span class="k">WhatsApp</span>
+            <span class="v" id="c-wa">0315 1922065</span>
+            <a class="btn small" href="https://wa.me/923151922065" target="_blank" rel="noopener">Open</a>
+          </div>
+          <div class="contact-row">
+            <span class="k">Location</span>
+            <span class="v">Vehari, Pakistan</span>
+            <span></span>
+          </div>
+          <div class="contact-row">
+            <span class="k">My CV</span>
+            <span class="v">Iqra Zafar CV (PDF)</span>
+            <a class="btn small" href="Iqra_Zafar_CV.pdf" download="Iqra_Zafar_CV.pdf">Download</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Send a Direct Message</h3>
+          <p>Please complete the form below. I will respond to your inquiry as soon as possible.</p>
+          <form class="form" id="dm" novalidate>
+            <label for="f-name">
+              <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Full Name <b class="req">*</b></span>
+              <input id="f-name" type="text" placeholder="e.g. John Doe" autocomplete="name" required>
+            </label>
+            <label for="f-email">
+              <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Your Email <b class="req">*</b></span>
+              <input id="f-email" type="email" placeholder="e.g. john@example.com" autocomplete="email" required>
+            </label>
+            <label for="f-msg">
+              <span class="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Message <b class="req">*</b></span>
+              <textarea id="f-msg" placeholder="Write your message or inquiry here..." required></textarea>
+            </label>
+            <p class="note" id="f-note" role="alert" hidden></p>
+            <a class="btn primary big" id="wa-send" href="https://wa.me/923151922065" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>
+              Let's Connect
+            </a>
+            <p class="fine">This opens WhatsApp with your message ready to send.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">Iqra<span>.</span>Zafar</a>
+        <p>BS IT graduate looking for a job in SQL and databases, AI development, front-end and Oracle APEX. Based in Vehari, Pakistan.</p>
+      </div>
+      <div>
+        <h4>Quick navigation</h4>
+        <ul>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#game">Play a game</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Technology stack</h4>
+        <ul class="chips"><li>SQL</li><li>PL/SQL</li><li>Oracle APEX</li><li>WordPress</li><li>Front-end</li><li>Hugging Face</li><li>Gradio</li><li>Google Colab</li></ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li>iqrazafar764@gmail.com</li>
+          <li>0315 1922065</li>
+          <li><a href="https://wa.me/923151922065" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+          <li><a href="Iqra_Zafar_CV.pdf" download="Iqra_Zafar_CV.pdf">Download my CV</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 Iqra Zafar. Designed by Iqra Zafar. All rights reserved.</span>
+      <span>Built with HTML and CSS · <a href="#top">Back to top</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function label() { btn.textContent = isDark() ? "Light mode" : "Dark mode"; }
+  btn.addEventListener("click", function () {
+    root.setAttribute("data-theme", isDark() ? "light" : "dark");
+    label();
+  });
+  label();
+
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("data-target"));
+      var text = el.textContent.trim();
+      function ok() {
+        b.textContent = "Copied"; b.classList.add("done");
+        setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600);
+      }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      }
+      try {
+        navigator.clipboard.writeText(text).then(ok, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+
+  var form = document.getElementById("dm");
+  var nameEl = document.getElementById("f-name");
+  var emailEl = document.getElementById("f-email");
+  var msgEl = document.getElementById("f-msg");
+  var send = document.getElementById("wa-send");
+  var note = document.getElementById("f-note");
+  function build() {
+    var n = nameEl.value.trim();
+    var e = emailEl.value.trim();
+    var m = msgEl.value.trim();
+    var text = "Hello Iqra, I am " + (n || "a visitor from your portfolio") + (e ? " (" + e + ")" : "") + ". " + (m || "I would like to talk about a job.");
+    send.href = "https://wa.me/923151922065?text=" + encodeURIComponent(text);
+  }
+  [nameEl, emailEl, msgEl].forEach(function (el) { el.addEventListener("input", build); });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); });
+  send.addEventListener("click", function (ev) {
+    var bad = [];
+    [nameEl, emailEl, msgEl].forEach(function (el) { el.removeAttribute("aria-invalid"); });
+    if (!nameEl.value.trim()) bad.push(nameEl);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) bad.push(emailEl);
+    if (!msgEl.value.trim()) bad.push(msgEl);
+    if (bad.length) {
+      ev.preventDefault();
+      bad.forEach(function (el) { el.setAttribute("aria-invalid", "true"); });
+      note.textContent = "Please enter your name, a valid email and your message.";
+      note.hidden = false;
+      bad[0].focus();
+      return;
+    }
+    note.hidden = true;
+    build();
+  });
+  build();
+})();
+
+(function () {
+  var cells = Array.prototype.slice.call(document.querySelectorAll("#board .cell"));
+  var statusEl = document.getElementById("g-status");
+  var modeBtns = document.querySelectorAll(".seg button");
+  var lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var board, turn, over, busy, mode = "cpu", score = { X: 0, O: 0, D: 0 };
+
+  function winnerOf(b) {
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { p: b[l[0]], line: l };
+    }
+    return null;
+  }
+  function names(i) { return "Row " + (Math.floor(i / 3) + 1) + ", column " + (i % 3 + 1); }
+  function render(win) {
+    cells.forEach(function (c, i) {
+      c.textContent = board[i];
+      c.disabled = !!board[i] || over || busy;
+      c.classList.toggle("x", board[i] === "X");
+      c.classList.toggle("o", board[i] === "O");
+      c.classList.toggle("win", !!win && win.line.indexOf(i) > -1);
+      c.setAttribute("aria-label", names(i) + ", " + (board[i] || "empty"));
+    });
+    document.getElementById("sx").textContent = score.X;
+    document.getElementById("sd").textContent = score.D;
+    document.getElementById("so").textContent = score.O;
+  }
+  function turnText() {
+    if (mode === "cpu") return turn === "X" ? "Your turn: X" : "Computer is thinking...";
+    return "Player " + turn + "'s turn";
+  }
+  function reset() {
+    board = ["", "", "", "", "", "", "", "", ""];
+    turn = "X"; over = false; busy = false;
+    statusEl.textContent = turnText();
+    render(null);
+  }
+  function endCheck() {
+    var w = winnerOf(board);
+    if (w) {
+      over = true; score[w.p]++;
+      statusEl.textContent = mode === "cpu" ? (w.p === "X" ? "You win!" : "The computer wins.") : "Player " + w.p + " wins!";
+      render(w); return true;
+    }
+    if (board.every(Boolean)) {
+      over = true; score.D++;
+      statusEl.textContent = "It's a draw.";
+      render(null); return true;
+    }
+    return false;
+  }
+  function cpuPick() {
+    function find(p) {
+      for (var i = 0; i < lines.length; i++) {
+        var l = lines[i], vals = l.map(function (k) { return board[k]; });
+        if (vals.filter(function (v) { return v === p; }).length === 2 && vals.indexOf("") > -1) return l[vals.indexOf("")];
+      }
+      return -1;
+    }
+    var m = find("O"); if (m > -1) return m;
+    m = find("X"); if (m > -1) return m;
+    if (!board[4]) return 4;
+    var free = [0, 2, 6, 8].filter(function (k) { return !board[k]; });
+    if (!free.length) free = [1, 3, 5, 7].filter(function (k) { return !board[k]; });
+    return free[Math.floor(Math.random() * free.length)];
+  }
+  function play(i) {
+    if (board[i] || over || busy) return;
+    board[i] = turn;
+    if (endCheck()) return;
+    turn = turn === "X" ? "O" : "X";
+    statusEl.textContent = turnText();
+    if (mode === "cpu" && turn === "O") {
+      busy = true; render(null);
+      setTimeout(function () {
+        busy = false;
+        board[cpuPick()] = "O";
+        if (endCheck()) return;
+        turn = "X"; statusEl.textContent = turnText(); render(null);
+      }, 400);
+    } else {
+      render(null);
+    }
+  }
+  cells.forEach(function (c, i) { c.addEventListener("click", function () { play(i); }); });
+  document.getElementById("g-reset").addEventListener("click", reset);
+  modeBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode");
+      modeBtns.forEach(function (x) { x.classList.toggle("on", x === b); });
+      score = { X: 0, O: 0, D: 0 };
+      reset();
+    });
+  });
+  reset();
+})();
+</script>
+</body>
+</html>
